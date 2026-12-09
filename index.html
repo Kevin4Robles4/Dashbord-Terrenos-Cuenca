@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatorio Inmobiliario de Cuenca | Dashboard Estadístico BI & 3D</title>
+  <title>Observatorio Inmobiliario de Cuenca | Inteligencia Territorial &amp; Econometría</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
@@ -17,14 +17,16 @@
   <style>
     :root {
       --cuenca-red: #B80C28;
-      --cuenca-red-dark: #88071C;
+      --cuenca-red-dark: #7F061A;
       --cuenca-red-soft: #FDF2F4;
       --cuenca-gold: #F2B705;
       --cuenca-gold-dark: #B48200;
       --cuenca-gold-soft: #FFFBEB;
+      --slate-950: #090D16;
       --slate-900: #0F172A;
       --slate-800: #1E293B;
       --slate-700: #334155;
+      --slate-600: #475569;
       --slate-500: #64748B;
       --slate-200: #E2E8F0;
       --slate-100: #F1F5F9;
@@ -38,15 +40,16 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--slate-100);
       color: var(--slate-900);
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
 
     header {
-      background: linear-gradient(125deg, var(--cuenca-red-dark) 0%, var(--cuenca-red) 75%, #CC1433 100%);
+      background: linear-gradient(125deg, var(--cuenca-red-dark) 0%, var(--cuenca-red) 70%, #D11534 100%);
       color: var(--white);
       border-bottom: 4px solid var(--cuenca-gold);
       padding: 1.25rem 2rem;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
     }
 
     .header-inner {
@@ -66,28 +69,30 @@
     }
 
     .emblem {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       background: var(--cuenca-gold);
       color: var(--cuenca-red-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       letter-spacing: -0.04em;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .brand h1 {
-      font-size: 1.32rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.38rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .brand p {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       margin-top: 2px;
     }
 
@@ -98,9 +103,9 @@
     }
 
     .live-pill {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.42rem 0.85rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 600;
@@ -114,23 +119,24 @@
       height: 8px;
       border-radius: 50%;
       background: var(--cuenca-gold);
+      box-shadow: 0 0 8px var(--cuenca-gold);
     }
 
     .btn-reset {
       background: var(--cuenca-gold);
-      color: var(--slate-900);
+      color: var(--slate-950);
       border: none;
-      padding: 0.55rem 1.05rem;
-      border-radius: 8px;
+      padding: 0.56rem 1.1rem;
+      border-radius: 9px;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
     }
 
     .btn-reset:hover {
-      background: #FFD13B;
+      background: #FFD447;
       transform: translateY(-1px);
     }
 
@@ -143,13 +149,13 @@
     .filters-bar {
       background: var(--white);
       border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 0.95rem 1.25rem;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
       margin-bottom: 1.25rem;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.95rem;
     }
 
     .filter-item label {
@@ -159,13 +165,13 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--slate-500);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.32rem;
     }
 
     .filter-item select {
       width: 100%;
-      padding: 0.5rem 0.72rem;
-      border-radius: 8px;
+      padding: 0.52rem 0.75rem;
+      border-radius: 9px;
       border: 1px solid var(--slate-200);
       background: var(--slate-50);
       font-family: inherit;
@@ -173,6 +179,7 @@
       font-weight: 600;
       color: var(--slate-900);
       cursor: pointer;
+      transition: border-color 0.15s;
     }
 
     .filter-item select:focus {
@@ -184,7 +191,7 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 0.9rem;
+      gap: 0.95rem;
       margin-bottom: 1.25rem;
     }
 
@@ -199,16 +206,19 @@
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-top: 4px solid var(--cuenca-red);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 1rem 1.1rem;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .kpi-card.gold { border-top-color: var(--cuenca-gold); }
     .kpi-card.dark { border-top-color: var(--slate-900); }
 
     .kpi-label {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -216,10 +226,11 @@
     }
 
     .kpi-val {
-      font-size: 1.45rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.48rem;
       font-weight: 800;
       color: var(--slate-900);
-      margin: 0.25rem 0;
+      margin: 0.28rem 0;
       letter-spacing: -0.03em;
     }
 
@@ -233,7 +244,7 @@
       font-weight: 700;
     }
 
-    /* Recuadro interactivo de Recomendación Estadística */
+    /* Asistente de Decisión Inmobiliaria */
     .advisor-card {
       background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
       border: 1.5px solid #FDE68A;
@@ -253,12 +264,10 @@
     }
 
     .advisor-prompt h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1rem;
       font-weight: 800;
       color: var(--slate-900);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
     .advisor-prompt p {
@@ -274,7 +283,7 @@
       padding: 0.68rem 1.25rem;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -308,9 +317,9 @@
 
     .advisor-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 1.1rem;
-      align-items: start;
+      align-items: stretch;
     }
 
     @media (max-width: 960px) {
@@ -322,10 +331,14 @@
       border: 1px solid var(--slate-200);
       border-radius: 12px;
       padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .winner-badge {
       display: inline-block;
+      align-self: flex-start;
       background: var(--cuenca-red);
       color: var(--white);
       font-size: 0.68rem;
@@ -338,7 +351,7 @@
     }
 
     .winner-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--slate-900);
       margin-bottom: 0.35rem;
@@ -348,7 +361,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.5rem;
-      margin: 0.75rem 0;
+      margin: 0.7rem 0;
     }
 
     @media (max-width: 560px) {
@@ -364,7 +377,7 @@
 
     .w-stat span {
       display: block;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: var(--slate-500);
       text-transform: uppercase;
@@ -385,7 +398,7 @@
 
     .reasons-list li {
       margin-bottom: 0.45rem;
-      padding-left: 1.1rem;
+      padding-left: 1.15rem;
       position: relative;
     }
 
@@ -397,43 +410,98 @@
       font-weight: 800;
     }
 
+    /* Encabezados de Sección Numerados */
+    .section-divider {
+      margin: 1.65rem 0 1rem;
+      padding: 0.85rem 1.25rem;
+      background: linear-gradient(90deg, var(--slate-950) 0%, var(--slate-800) 100%);
+      color: var(--white);
+      border-left: 5px solid var(--cuenca-gold);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .section-divider-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .sec-num {
+      background: var(--cuenca-gold);
+      color: var(--slate-950);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .section-divider h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-divider span.sec-tag {
+      font-size: 0.75rem;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    /* Tarjetas Simétricas sin Espacios en Blanco */
     .card {
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      height: 100%;
+    }
+
+    .card-body-flex {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card-header {
-      padding: 0.9rem 1.2rem;
+      padding: 0.95rem 1.2rem;
       border-bottom: 1px solid var(--slate-200);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
       background: var(--white);
       flex-wrap: wrap;
     }
 
     .card-header h2 {
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
       color: var(--slate-900);
     }
 
     .card-subtitle {
       font-size: 0.73rem;
       color: var(--slate-500);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .status-tag {
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.24rem 0.65rem;
+      padding: 0.26rem 0.68rem;
       border-radius: 999px;
       background: var(--cuenca-red-soft);
       color: var(--cuenca-red);
@@ -451,16 +519,26 @@
       grid-template-columns: 1.05fr 1.15fr;
       gap: 1.35rem;
       margin-bottom: 1.35rem;
-      align-items: start;
+      align-items: stretch;
     }
 
-    @media (max-width: 1120px) {
-      .top-grid { grid-template-columns: 1fr; }
+    .charts-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1080px) {
+      .top-grid,
+      .charts-grid-2x2 { grid-template-columns: 1fr; }
     }
 
     #map {
       width: 100%;
-      height: 360px;
+      flex: 1;
+      min-height: 330px;
       z-index: 1;
     }
 
@@ -498,6 +576,7 @@
 
     .summary-table-wrap {
       overflow-x: auto;
+      flex: 1;
     }
 
     .summary-table {
@@ -526,7 +605,7 @@
     }
 
     .summary-table td {
-      padding: 0.68rem 0.8rem;
+      padding: 0.66rem 0.8rem;
       text-align: right;
       border-bottom: 1px solid var(--slate-200);
       color: var(--slate-700);
@@ -554,7 +633,7 @@
 
     .summary-table tfoot td {
       color: var(--slate-900);
-      padding: 0.75rem 0.8rem;
+      padding: 0.72rem 0.8rem;
     }
 
     .table-footnote {
@@ -569,84 +648,25 @@
       gap: 0.4rem;
     }
 
-    .charts-grid-2x2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.35rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 1.35rem;
-      margin-bottom: 1.35rem;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .charts-grid-2x2,
-      .bottom-grid { grid-template-columns: 1fr; }
-    }
-
     .chart-box-lg {
       padding: 1rem 1.2rem;
-      height: 290px;
+      flex: 1;
+      min-height: 295px;
       position: relative;
     }
 
     .chart-box-3d {
       padding: 0.4rem 0.6rem;
-      height: 365px;
+      flex: 1;
+      min-height: 365px;
       position: relative;
-    }
-
-    .infra-body {
-      padding: 1rem 1.2rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .infra-chart-wrap {
-      height: 205px;
-      position: relative;
-    }
-
-    .infra-summary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      border-top: 1px solid var(--slate-200);
-      padding-top: 0.85rem;
-    }
-
-    .infra-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      background: var(--slate-50);
-      padding: 0.48rem 0.72rem;
-      border-radius: 8px;
-      border: 1px solid var(--slate-200);
-    }
-
-    .infra-row span {
-      font-weight: 600;
-      color: var(--slate-700);
-    }
-
-    .infra-row strong {
-      color: var(--cuenca-red);
-      font-weight: 800;
     }
 
     .theta-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      padding: 0.65rem 1.2rem;
+      padding: 0.7rem 1.2rem;
       background: var(--slate-50);
       border-top: 1px solid var(--slate-200);
       font-size: 0.75rem;
@@ -655,7 +675,7 @@
     .theta-pill {
       background: var(--white);
       border: 1px solid var(--slate-200);
-      padding: 0.25rem 0.6rem;
+      padding: 0.28rem 0.62rem;
       border-radius: 6px;
       font-weight: 600;
       color: var(--slate-800);
@@ -663,13 +683,200 @@
 
     .theta-pill strong { color: var(--cuenca-red); }
 
+    /* Variables y Dispersión */
+    .vars-banner {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      padding: 0.95rem 1.2rem 0.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .vars-banner { grid-template-columns: 1fr; }
+    }
+
+    .var-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--cuenca-red);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .var-card.resp { border-left-color: var(--cuenca-gold); }
+
+    .var-card small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .var-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--slate-900);
+      margin: 2px 0;
+    }
+
+    .var-card p {
+      font-size: 0.75rem;
+      color: var(--slate-600);
+      line-height: 1.38;
+    }
+
+    .interp-box {
+      margin: 0.75rem 1.2rem 1.1rem;
+      padding: 0.85rem 1rem;
+      background: var(--cuenca-gold-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--cuenca-gold-dark);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--slate-800);
+      line-height: 1.52;
+    }
+
+    .interp-box strong { color: var(--cuenca-red-dark); }
+
+    /* Simulador Interactivo */
+    .sim-controls {
+      padding: 0.95rem 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.95rem;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    @media (max-width: 760px) {
+      .sim-controls { grid-template-columns: 1fr; }
+    }
+
+    .slider-group {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .slider-top span { color: var(--slate-700); }
+    .slider-top strong { color: var(--cuenca-red); font-size: 0.88rem; }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--cuenca-red);
+      cursor: pointer;
+    }
+
+    .sim-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      padding: 0.8rem 1.2rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    @media (max-width: 760px) {
+      .sim-metrics-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sim-kpi {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 0.48rem 0.68rem;
+    }
+
+    .sim-kpi small {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .sim-kpi strong {
+      font-size: 0.86rem;
+      color: var(--slate-900);
+      font-weight: 800;
+    }
+
+    .btn-optimo {
+      background: var(--slate-900);
+      color: var(--cuenca-gold);
+      border: 1px solid var(--cuenca-gold);
+      padding: 0.38rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-optimo:hover {
+      background: var(--cuenca-red);
+      color: var(--white);
+      border-color: var(--cuenca-red);
+    }
+
+    /* Conclusiones en 4 columnas horizontales perfectamente alineadas */
+    .conclusions-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      padding: 1.15rem 1.2rem;
+    }
+
+    @media (max-width: 1120px) {
+      .conclusions-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .conclusions-grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .conc-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--cuenca-red);
+      border-radius: 11px;
+      padding: 0.9rem 1rem;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+      line-height: 1.52;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .conc-item.gold { border-top-color: var(--cuenca-gold); }
+
+    .conc-item h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.4rem;
+    }
+
     .search-input {
-      padding: 0.42rem 0.75rem;
+      padding: 0.44rem 0.78rem;
       border: 1px solid var(--slate-200);
       border-radius: 8px;
       font-size: 0.8rem;
       font-family: inherit;
-      width: 220px;
+      width: 240px;
       background: var(--slate-50);
     }
 
@@ -681,7 +888,7 @@
 
     .table-scroll {
       overflow-x: auto;
-      max-height: 430px;
+      max-height: 420px;
     }
 
     .detail-table {
@@ -699,7 +906,7 @@
     }
 
     .detail-table th {
-      padding: 0.72rem 0.95rem;
+      padding: 0.74rem 0.95rem;
       text-align: left;
       font-size: 0.7rem;
       font-weight: 700;
@@ -708,7 +915,7 @@
     }
 
     .detail-table td {
-      padding: 0.65rem 0.95rem;
+      padding: 0.66rem 0.95rem;
       border-bottom: 1px solid var(--slate-200);
       color: var(--slate-700);
     }
@@ -750,7 +957,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -855,7 +1062,7 @@
 
     footer {
       text-align: center;
-      padding: 1.25rem;
+      padding: 1.3rem;
       color: var(--slate-500);
       font-size: 0.78rem;
       border-top: 1px solid var(--slate-200);
@@ -885,6 +1092,7 @@
 </header>
 
 <div class="container">
+  <!-- Barra de Filtros -->
   <section class="filters-bar">
     <div class="filter-item">
       <label for="fParroquia">Parroquia</label>
@@ -926,7 +1134,7 @@
     </div>
   </section>
 
-  <!-- 6 Scorecards -->
+  <!-- 6 KPIs Principales -->
   <section class="kpi-grid">
     <div class="kpi-card">
       <div class="kpi-label">Total Terrenos (N)</div>
@@ -960,7 +1168,7 @@
     </div>
   </section>
 
-  <!-- Recuadro Interactivo de Decisión Estadística -->
+  <!-- Asistente de Decisión Inmobiliaria -->
   <section class="advisor-card">
     <div class="advisor-top">
       <div class="advisor-prompt">
@@ -974,7 +1182,17 @@
     <div class="advisor-result" id="advisorResultBox"></div>
   </section>
 
-  <!-- Fila 1: Mapa con Límites Administrativos Reales + Matriz Estadística por Parroquia -->
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 01: INTELIGENCIA TERRITORIAL GEORREFERENCIADA                 -->
+  <!-- ===================================================================== -->
+  <div class="section-divider">
+    <div class="section-divider-left">
+      <span class="sec-num">01</span>
+      <h2>Distribución Geográfica y Estadística por Parroquia</h2>
+    </div>
+    <span class="sec-tag">Contornos Oficiales • Comparativa Territorial</span>
+  </div>
+
   <section class="top-grid">
     <div class="card">
       <div class="card-header">
@@ -984,8 +1202,10 @@
         </div>
         <span class="status-tag" id="mapBadge">Vista General</span>
       </div>
-      <div id="map"></div>
-      <div class="parish-selector-bar" id="parishChips"></div>
+      <div class="card-body-flex">
+        <div id="map"></div>
+        <div class="parish-selector-bar" id="parishChips"></div>
+      </div>
     </div>
 
     <div class="card">
@@ -996,51 +1216,112 @@
         </div>
         <span class="status-tag gold">Resumen BI</span>
       </div>
-      <div class="summary-table-wrap">
-        <table class="summary-table">
-          <thead>
-            <tr>
-              <th>Parroquia</th>
-              <th>Predios</th>
-              <th>Part. %</th>
-              <th>Metraje Total</th>
-              <th>Lote Prom.</th>
-              <th>Valor Total</th>
-              <th>Precio / m²</th>
-            </tr>
-          </thead>
-          <tbody id="summaryTableBody"></tbody>
-          <tfoot id="summaryTableFoot"></tfoot>
-        </table>
-      </div>
-      <div class="table-footnote" id="summaryTableFootNote">
-        <span>* Precio / m² calculado como promedio ponderado (Valor Total ÷ Metraje Total).</span>
-        <span id="cheapestParishBadge">Parroquia más económica: —</span>
+      <div class="card-body-flex">
+        <div class="summary-table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Parroquia</th>
+                <th>Predios</th>
+                <th>Part. %</th>
+                <th>Metraje Total</th>
+                <th>Lote Prom.</th>
+                <th>Valor Total</th>
+                <th>Precio / m²</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+            <tfoot id="summaryTableFoot"></tfoot>
+          </table>
+        </div>
+        <div class="table-footnote" id="summaryTableFootNote">
+          <span>* Precio / m² calculado como promedio ponderado (Valor Total ÷ Metraje Total).</span>
+          <span id="cheapestParishBadge">Parroquia más económica: —</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Fila 2: Regresión Lineal (Theta_0 y Theta_1) + Superficie de la Función de Costo J(theta_0, theta_1) -->
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 02: VARIABLES, DISPERSIÓN Y MODELADO ECONOMÉTRICO MCO         -->
+  <!-- ===================================================================== -->
+  <div class="section-divider">
+    <div class="section-divider-left">
+      <span class="sec-num">02</span>
+      <h2>Análisis de Dispersión, Asociación y Regresión Lineal Simple (MCO)</h2>
+    </div>
+    <span class="sec-tag">Variable Explicativa X (Metraje) vs. Variable Respuesta Y (Valor Económico)</span>
+  </div>
+
+  <!-- Fila A: Medidas de Dispersión + Regresión Lineal -->
   <section class="charts-grid-2x2">
     <div class="card">
       <div class="card-header">
         <div>
-          <h2>Regresión Lineal (ŷ = θ₀ + θ₁x): Superficie vs. Valor</h2>
-          <div class="card-subtitle">Estimación por Mínimos Cuadrados Ordinarios (Intercepto θ₀ y Pendiente θ₁)</div>
+          <h2>Medidas de Dispersión (X, Y), Covarianza y Correlación de Pearson</h2>
+          <div class="card-subtitle">Rango, Varianza (s²), Desviación Estándar (s), Coeficiente de Variación (CV%) y Asociación</div>
         </div>
-        <span class="status-tag">Modelo MCO · θ₀ y θ₁</span>
+        <span class="status-tag">Dispersión &amp; Pearson</span>
       </div>
-      <div class="chart-box-lg">
-        <canvas id="chartRegresionTheta"></canvas>
-      </div>
-      <div class="theta-badges" id="thetaStatsBar">
-        <span class="theta-pill">θ₀ (Intercepto): <strong>$0</strong></span>
-        <span class="theta-pill">θ₁ (Pendiente): <strong>$0/m²</strong></span>
-        <span class="theta-pill">Correlación (r): <strong>0.00</strong></span>
-        <span class="theta-pill">R²: <strong>0.00%</strong></span>
+      <div class="card-body-flex">
+        <div class="vars-banner">
+          <div class="var-card">
+            <small>Variable Explicativa (Independiente · X)</small>
+            <strong>Metraje / Superficie (m²)</strong>
+            <p>Extensión física del terreno que explica el tamaño de la propiedad.</p>
+          </div>
+          <div class="var-card resp">
+            <small>Variable Respuesta (Dependiente · Y)</small>
+            <strong>Valor Económico (USD)</strong>
+            <p>Precio total de oferta del terreno en el mercado inmobiliario.</p>
+          </div>
+        </div>
+
+        <div class="summary-table-wrap" style="padding: 0.35rem 1.2rem;">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Estadístico</th>
+                <th>Metraje · X (m²)</th>
+                <th>Valor Económico · Y (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="dispersionTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="chart-box-lg" style="min-height: 155px; padding: 0.4rem 1.2rem;">
+          <canvas id="chartDispersionCV"></canvas>
+        </div>
+
+        <div class="interp-box" id="covPearsonInterp"></div>
       </div>
     </div>
 
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Regresión Lineal (ŷ = θ₀ + θ₁x): Superficie vs. Valor</h2>
+          <div class="card-subtitle">Estimación por Mínimos Cuadrados Ordinarios (Intercepto θ₀, Pendiente θ₁ y R²)</div>
+        </div>
+        <span class="status-tag gold">Modelo MCO · θ₀ y θ₁</span>
+      </div>
+      <div class="card-body-flex">
+        <div class="chart-box-lg" style="min-height: 360px;">
+          <canvas id="chartRegresionTheta"></canvas>
+        </div>
+        <div class="theta-badges" id="thetaStatsBar">
+          <span class="theta-pill">θ₀ (Intercepto): <strong>$0</strong></span>
+          <span class="theta-pill">θ₁ (Pendiente): <strong>$0/m²</strong></span>
+          <span class="theta-pill">Correlación (r): <strong>0.00</strong></span>
+          <span class="theta-pill">R²: <strong>0.00%</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fila B: Superficie 3D Parabólica + Simulador Interactivo de Función de Costo -->
+  <section class="charts-grid-2x2">
     <div class="card">
       <div class="card-header">
         <div>
@@ -1049,113 +1330,141 @@
         </div>
         <span class="status-tag gold">Optimización MCO 3D</span>
       </div>
-      <div class="chart-box-3d" id="chart3DPlot"></div>
+      <div class="card-body-flex">
+        <div class="chart-box-3d" id="chart3DPlot"></div>
+        <div class="interp-box" style="margin-top: 0;">
+          <strong>Geometría Convexa de la Función de Costo:</strong> La superficie parabólica garantiza la existencia de un único mínimo global (punto oscuro en el fondo del valle), donde las derivadas parciales respecto a θ₀ y θ₁ se anulan simultáneamente.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Simulador Interactivo de Función de Costo J(θ₀, θ₁) y EMC</h2>
+          <div class="card-subtitle">Modifica θ₀ y θ₁ para visualizar el cambio en la recta y el Error Medio Cuadrático</div>
+        </div>
+        <button class="btn-optimo" onclick="resetSimulatorToOptimal()">Aplicar Óptimos MCO</button>
+      </div>
+      <div class="card-body-flex">
+        <div class="sim-controls">
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Intercepto θ₀ (Valor Base):</span>
+              <strong id="simTheta0Label">$0</strong>
+            </div>
+            <input type="range" id="sliderTheta0" step="1000" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Pendiente θ₁ (Precio / m²):</span>
+              <strong id="simTheta1Label">$0.00/m²</strong>
+            </div>
+            <input type="range" id="sliderTheta1" step="0.5" />
+          </div>
+        </div>
+
+        <div class="sim-metrics-bar" id="simMetricsBar"></div>
+
+        <div class="chart-box-lg" style="min-height: 225px;">
+          <canvas id="chartSimuladorCosto"></canvas>
+        </div>
+
+        <div class="interp-box" id="emcInterpBox"></div>
+      </div>
     </div>
   </section>
 
-  <!-- Fila 3: Gráficos BI (Combinado, Pastel, Histograma, Dispersión Log) -->
+  <!-- Fila C: Dispersión Segmentada Urbano/Rural + Análisis de Residuos -->
   <section class="charts-grid-2x2">
     <div class="card">
       <div class="card-header">
         <div>
-          <h2>Relación Inversa: Precio Ponderado/m² vs. Lote Promedio</h2>
-          <div class="card-subtitle">Comparativa territorial de valor unitario ($) y extensión media (m²)</div>
-        </div>
-        <span class="status-tag">Barras + Línea</span>
-      </div>
-      <div class="chart-box-lg">
-        <canvas id="chartComboParroquias"></canvas>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2>Participación de Oferta de Terrenos por Parroquia (%)</h2>
-          <div class="card-subtitle">Distribución porcentual del total de predios analizados</div>
-        </div>
-        <span class="status-tag gold">Gráfico de Pastel</span>
-      </div>
-      <div class="chart-box-lg">
-        <canvas id="chartPastelParroquias"></canvas>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2>Histograma de Frecuencias — Valor por m² (USD)</h2>
-          <div class="card-subtitle">Concentración de predios según rangos de costo unitario</div>
-        </div>
-        <span class="status-tag">Histograma</span>
-      </div>
-      <div class="chart-box-lg">
-        <canvas id="chartHistograma"></canvas>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
           <h2>Diagrama de Dispersión Logarítmico: Urbano vs. Rural</h2>
-          <div class="card-subtitle">Segmentación de mercado según clasificación de suelo</div>
+          <div class="card-subtitle">Segmentación de mercado según clasificación de suelo (Escala Log-Log)</div>
         </div>
-        <span class="status-tag gold">Dispersión Log</span>
+        <span class="status-tag gold">Asociación Segmentada</span>
       </div>
-      <div class="chart-box-lg">
-        <canvas id="chartDispersion"></canvas>
+      <div class="card-body-flex">
+        <div class="chart-box-lg" style="min-height: 280px;">
+          <canvas id="chartDispersion"></canvas>
+        </div>
+        <div class="interp-box">
+          <strong>Análisis de Asociación por Zona:</strong> Al separar el suelo urbano (puntos rojos, menor metraje y mayor precio unitario) del suelo rural (puntos dorados, lotes extensos), se evidencia que la pendiente precio-superficie cambia drásticamente según el uso de suelo.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Visualización de Residuos (eᵢ = yᵢ − ŷᵢ) y Capacidad Predictiva</h2>
+          <div class="card-subtitle">Diferencia entre el valor real observado y el valor estimado por la recta MCO</div>
+        </div>
+        <span class="status-tag">Diagnóstico de Residuos</span>
+      </div>
+      <div class="card-body-flex">
+        <div class="chart-box-lg" style="min-height: 280px;">
+          <canvas id="chartResiduos"></canvas>
+        </div>
+        <div class="interp-box" id="residuosInterpBox"></div>
       </div>
     </div>
   </section>
 
-  <!-- Fila 4: Características + Tabla Detallada -->
-  <section class="bottom-grid">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2>Infraestructura y Topografía</h2>
-          <div class="card-subtitle">Proporción Sí / No en la muestra filtrada</div>
-        </div>
-        <span class="status-tag">Características</span>
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 03: CONCLUSIONES ESTADÍSTICAS Y REGISTRO DE PROPIEDADES        -->
+  <!-- ===================================================================== -->
+  <div class="section-divider">
+    <div class="section-divider-left">
+      <span class="sec-num">03</span>
+      <h2>Conclusiones Estadísticas Sustentadas y Base Detallada de Predios</h2>
+    </div>
+    <span class="sec-tag">Interpretación Integral • Ficha Técnica Individual</span>
+  </div>
+
+  <!-- Conclusiones en 4 columnas simétricas -->
+  <section class="card" style="margin-bottom: 1.35rem;">
+    <div class="card-header">
+      <div>
+        <h2>Conclusiones Sustentadas en los Resultados Estadísticos Obtenidos</h2>
+        <div class="card-subtitle">Síntesis analítica de dispersión, correlación, optimización MCO y capacidad predictiva del modelo</div>
       </div>
-      <div class="infra-body">
-        <div class="infra-chart-wrap">
-          <canvas id="chartCaracteristicas"></canvas>
-        </div>
-        <div class="infra-summary-list" id="infraSummaryList"></div>
+      <span class="status-tag gold">Síntesis Ejecutiva</span>
+    </div>
+    <div class="conclusions-grid-4" id="conclusionsGrid"></div>
+  </section>
+
+  <!-- Tabla Detallada de Propiedades -->
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Registro Detallado de Propiedades</h2>
+        <div class="card-subtitle">Consulta la ficha técnica individual y comparativa parroquial de cada predio</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar por ID o parroquia..." />
+        <span class="status-tag" id="tableCountBadge">0 predios</span>
       </div>
     </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2>Registro Detallado de Propiedades</h2>
-          <div class="card-subtitle">Consulta la ficha técnica individual de cada predio</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:0.6rem;">
-          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por ID o parroquia..." />
-          <span class="status-tag" id="tableCountBadge">0 predios</span>
-        </div>
-      </div>
-      <div class="table-scroll">
-        <table class="detail-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Parroquia</th>
-              <th>Zona</th>
-              <th>Superficie</th>
-              <th>Valor Total</th>
-              <th>Valor / m²</th>
-              <th>Topografía</th>
-              <th>Alcant.</th>
-              <th>Serv.</th>
-              <th>Ficha</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
+    <div class="table-scroll">
+      <table class="detail-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Parroquia</th>
+            <th>Zona</th>
+            <th>Superficie</th>
+            <th>Valor Total</th>
+            <th>Valor / m²</th>
+            <th>Topografía</th>
+            <th>Alcant.</th>
+            <th>Serv.</th>
+            <th>Ficha</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
     </div>
   </section>
 </div>
@@ -1172,7 +1481,7 @@
 </div>
 
 <footer>
-  Observatorio Inmobiliario de Cuenca • Panel de Inteligencia Estadística Territorial • Base TERRENOSFINAL4
+  Observatorio Inmobiliario de Cuenca • Panel de Inteligencia Estadística Territorial y Modelado Econométrico • Base TERRENOSFINAL4
 </footer>
 
 <script>
@@ -1187,19 +1496,9 @@
   };
 
   const parishGeoCache = {};
-
-  const PALETTE_CUENCA = [
-    '#B80C28',
-    '#F2B705',
-    '#0F172A',
-    '#E11D48',
-    '#D97706',
-    '#475569',
-    '#991B1B'
-  ];
-
   let rawData = [];
   let currentFilteredData = [];
+  let currentReg = { theta0: 0, theta1: 0, r: 0, r2: 0, cov: 0, minX: 0, maxX: 0, meanX: 0, stdX: 1, meanY: 0, stdY: 1, optMse: 0 };
   let advisorOpen = false;
   let map, layersGroup;
   let charts = {};
@@ -1235,12 +1534,10 @@
 
   function initMap() {
     map = L.map('map').setView([-2.92, -79.01], 12);
-
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19
     }).addTo(map);
-
     layersGroup = L.layerGroup().addTo(map);
   }
 
@@ -1364,9 +1661,23 @@
     return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
   }
 
+  function computeDispersionStats(arr) {
+    const n = arr.length;
+    if (!n) return { min: 0, max: 0, range: 0, mean: 0, variance: 0, std: 0, cv: 0 };
+    const min = Math.min(...arr);
+    const max = Math.max(...arr);
+    const range = max - min;
+    const mean = arr.reduce((a, b) => a + b, 0) / n;
+    const denom = n > 1 ? (n - 1) : 1;
+    const variance = arr.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / denom;
+    const std = Math.sqrt(variance);
+    const cv = mean !== 0 ? (std / mean) * 100 : 0;
+    return { min, max, range, mean, variance, std, cv };
+  }
+
   function computeLinearRegression(points) {
     const n = points.length;
-    if (n < 2) return { theta0: 0, theta1: 0, r: 0, r2: 0, minX: 0, maxX: 0 };
+    if (n < 2) return { theta0: 0, theta1: 0, r: 0, r2: 0, cov: 0, minX: 0, maxX: 0, meanX: 0, stdX: 1, meanY: 0, stdY: 1, optMse: 0 };
 
     let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
     let minX = Infinity, maxX = -Infinity;
@@ -1386,6 +1697,7 @@
     const covXY = sumXY - n * meanX * meanY;
     const varX = sumX2 - n * meanX * meanX;
     const varY = sumY2 - n * meanY * meanY;
+    const cov = covXY / (n - 1);
 
     const theta1 = varX !== 0 ? covXY / varX : 0;
     const theta0 = meanY - theta1 * meanX;
@@ -1393,7 +1705,11 @@
     const r = denom !== 0 ? covXY / denom : 0;
     const r2 = r * r;
 
-    return { theta0, theta1, r, r2, minX, maxX };
+    const stdX = Math.sqrt(varX / n) || 1;
+    const stdY = Math.sqrt(varY / n) || 1;
+    const optMse = points.reduce((acc, p) => acc + Math.pow((theta0 + theta1 * p.x) - p.y, 2), 0) / n;
+
+    return { theta0, theta1, r, r2, cov, minX, maxX, meanX, stdX, meanY, stdY, optMse };
   }
 
   function toggleAdvisor() {
@@ -1420,7 +1736,6 @@
     const best = sorted[0];
 
     const twin = sorted.find(d => d.id !== best.id && d.parroquia === best.parroquia && d.metraje === best.metraje && d.valor === best.valor);
-
     const urbanPool = dataSet.filter(d => d.zona === 'Urbano' && d.topografia === 'Plano' && d.alcantarillado === 'Si' && d.servicios === 'Si');
     const bestUrban = [...urbanPool].sort((a, b) => a.valM2 - b.valM2)[0];
 
@@ -1433,15 +1748,17 @@
     box.innerHTML = `
       <div class="advisor-grid">
         <div class="winner-box">
-          <span class="winner-badge">★ Mejor Opción Calidad / Precio · ${idealPool.length ? 'Infraestructura 100% Completa' : 'Muestra Filtrada'}</span>
-          <div class="winner-title">
-            Terreno ID #${best.id}${twin ? ` (equivalente al ID #${twin.id})` : ''} — Parroquia ${best.parroquia} (${best.zona})
-          </div>
-          <div class="winner-metrics">
-            <div class="w-stat"><span>Costo / m²</span><strong>$${best.valM2.toFixed(2)}</strong></div>
-            <div class="w-stat"><span>Precio Total</span><strong>$${best.valor.toLocaleString('en-US')}</strong></div>
-            <div class="w-stat"><span>Superficie</span><strong>${best.metraje.toLocaleString('en-US')} m²</strong></div>
-            <div class="w-stat"><span>Condición</span><strong style="color:#166534;">Plano · Sí/Sí</strong></div>
+          <div>
+            <span class="winner-badge">★ Mejor Opción Calidad / Precio · ${idealPool.length ? 'Infraestructura 100% Completa' : 'Muestra Filtrada'}</span>
+            <div class="winner-title">
+              Terreno ID #${best.id}${twin ? ` (equivalente al ID #${twin.id})` : ''} — Parroquia ${best.parroquia} (${best.zona})
+            </div>
+            <div class="winner-metrics">
+              <div class="w-stat"><span>Costo / m²</span><strong>$${best.valM2.toFixed(2)}</strong></div>
+              <div class="w-stat"><span>Precio Total</span><strong>$${best.valor.toLocaleString('en-US')}</strong></div>
+              <div class="w-stat"><span>Superficie</span><strong>${best.metraje.toLocaleString('en-US')} m²</strong></div>
+              <div class="w-stat"><span>Condición</span><strong style="color:#166534;">Plano · Sí/Sí</strong></div>
+            </div>
           </div>
           <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.5rem;">
             <button class="ficha-btn" onclick="openFicha(${best.id})">Ver Ficha Técnica ID #${best.id}</button>
@@ -1451,12 +1768,12 @@
 
         <div class="winner-box" style="background:var(--slate-50);">
           <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--slate-900); margin-bottom:0.5rem;">
-            ¿Por qué es este el mejor terreno según las estadísticas?
+            Justificación Estadística de la Recomendación
           </div>
           <ul class="reasons-list">
-            <li><strong>Máxima eficiencia por m²:</strong> Cuesta apenas <strong>$${best.valM2.toFixed(2)}/m²</strong>, lo que representa un ahorro del <strong>${savingsVsParish.toFixed(1)}%</strong> frente a la mediana de ${best.parroquia} ($${parishMedM2.toFixed(2)}/m²) y del <strong>${savingsVsGlobal.toFixed(1)}%</strong> frente a la mediana de la muestra ($${globalMedM2.toFixed(2)}/m²).</li>
-            <li><strong>Viabilidad técnica sin sobrecostos:</strong> Pertenece al grupo selecto de terrenos con <strong>topografía plana, alcantarillado y servicios básicos completos</strong>, evitando gastos adicionales de nivelación o acometidas.</li>
-            <li><strong>Alta relación superficie / inversión:</strong> Ofrece <strong>${best.metraje.toLocaleString('en-US')} m²</strong> por un desembolso total de <strong>$${best.valor.toLocaleString('en-US')}</strong> (muy por debajo del lote promedio del mercado de $${Math.round(avgPrice).toLocaleString('en-US')}), maximizando el potencial de desarrollo y plusvalía.</li>
+            <li><strong>Máxima eficiencia por m²:</strong> Cuesta <strong>$${best.valM2.toFixed(2)}/m²</strong>, representando un ahorro del <strong>${savingsVsParish.toFixed(1)}%</strong> frente a la mediana de ${best.parroquia} ($${parishMedM2.toFixed(2)}/m²) y del <strong>${savingsVsGlobal.toFixed(1)}%</strong> frente a la mediana general ($${globalMedM2.toFixed(2)}/m²).</li>
+            <li><strong>Viabilidad técnica sin sobrecostos:</strong> Cumple simultáneamente con <strong>topografía plana, alcantarillado y servicios básicos completos</strong>.</li>
+            <li><strong>Alta relación superficie / inversión:</strong> Ofrece <strong>${best.metraje.toLocaleString('en-US')} m²</strong> por <strong>$${best.valor.toLocaleString('en-US')}</strong> (muy inferior al lote promedio de $${Math.round(avgPrice).toLocaleString('en-US')}).</li>
           </ul>
         </div>
       </div>
@@ -1523,8 +1840,12 @@
     renderMapLayers(pFilter);
     renderSummaryTable(contextFiltered, pFilter);
     const reg = renderThetaRegression(filtered);
+    currentReg = reg;
     renderCostFunctionSurface3D(filtered, reg);
-    renderCharts(contextFiltered, filtered, pFilter);
+    renderDispersionLogChart(filtered);
+    renderDispersionAndAssociation(filtered, reg);
+    setupInteractiveCostSimulator(filtered, reg);
+    renderResidualsAndConclusions(filtered, reg);
     renderTable(filtered);
   }
 
@@ -1591,28 +1912,30 @@
         }
       }
 
-      const labelIcon = L.divIcon({
-        className: 'custom-parish-pin',
-        iconSize: [148, 26],
-        iconAnchor: [74, 13],
-        html: `<div style="
-          background:${isSelected ? '#B80C28' : '#FFFFFF'};
-          color:${isSelected ? '#FFFFFF' : '#0F172A'};
-          border:2px solid ${isSelected ? '#F2B705' : '#B80C28'};
-          padding:3px 8px;
-          border-radius:6px;
-          font-size:11px;
-          font-weight:700;
-          text-align:center;
-          white-space:nowrap;
-          box-shadow:0 2px 6px rgba(15,23,42,0.22);
-          cursor:pointer;
-        ">${parish} · $${pondM2.toFixed(0)}/m²</div>`
-      });
+      if (selectedParish !== 'TODAS') {
+        const labelIcon = L.divIcon({
+          className: 'custom-parish-pin',
+          iconSize: [148, 26],
+          iconAnchor: [74, 13],
+          html: `<div style="
+            background:${isSelected ? '#B80C28' : '#FFFFFF'};
+            color:${isSelected ? '#FFFFFF' : '#0F172A'};
+            border:2px solid ${isSelected ? '#F2B705' : '#B80C28'};
+            padding:3px 8px;
+            border-radius:6px;
+            font-size:11px;
+            font-weight:700;
+            text-align:center;
+            white-space:nowrap;
+            box-shadow:0 2px 6px rgba(15,23,42,0.22);
+            cursor:pointer;
+          ">${parish} · $${pondM2.toFixed(0)}/m²</div>`
+        });
 
-      const marker = L.marker(labelPos, { icon: labelIcon }).addTo(layersGroup);
-      marker.bindPopup(popupHtml);
-      marker.on('click', () => selectParish(isSelected ? 'TODAS' : parish));
+        const marker = L.marker(labelPos, { icon: labelIcon }).addTo(layersGroup);
+        marker.bindPopup(popupHtml);
+        marker.on('click', () => selectParish(isSelected ? 'TODAS' : parish));
+      }
     });
 
     if (selectedParish === 'TODAS' && allBounds.isValid()) {
@@ -1700,7 +2023,7 @@
         datasets: [
           {
             type: 'scatter',
-            label: 'Observaciones (x = Metraje, y = Valor)',
+            label: 'Observaciones (X = Metraje, Y = Valor)',
             data: pts,
             backgroundColor: 'rgba(184, 12, 40, 0.72)',
             pointRadius: 4.5
@@ -1735,12 +2058,12 @@
         scales: {
           x: {
             type: 'linear',
-            title: { display: true, text: 'Superficie x (m²)', font: { size: 10, weight: '700' } },
+            title: { display: true, text: 'Variable Explicativa X: Superficie (m²)', font: { size: 10, weight: '700' } },
             grid: { color: '#F1F5F9' }
           },
           y: {
             beginAtZero: true,
-            title: { display: true, text: 'Valor Total y (USD)', font: { size: 10, weight: '700' } },
+            title: { display: true, text: 'Variable Respuesta Y: Valor Total (USD)', font: { size: 10, weight: '700' } },
             grid: { color: '#F1F5F9' }
           }
         }
@@ -1750,18 +2073,18 @@
     return reg;
   }
 
-  // Superficie de la Función de Costo Original con los nombres reales de cada variable
-  function renderCostFunctionSurface3D(filteredData, reg) {
+  /* Gráfica 3D Parabólica Original con las etiquetas reales */
+  function renderCostFunctionSurface3D(filteredData, reg, simOverride = null) {
     const n = filteredData.length;
     if (n < 2) {
       Plotly.purge('chart3DPlot');
       return;
     }
 
-    const meanX = filteredData.reduce((a, b) => a + b.metraje, 0) / n;
-    const stdX  = Math.sqrt(filteredData.reduce((a, b) => a + Math.pow(b.metraje - meanX, 2), 0) / n) || 1;
-    const meanY = filteredData.reduce((a, b) => a + b.valor, 0) / n;
-    const stdY  = Math.sqrt(filteredData.reduce((a, b) => a + Math.pow(b.valor - meanY, 2), 0) / n) || 1;
+    const meanX = reg.meanX;
+    const stdX  = reg.stdX || 1;
+    const meanY = reg.meanY;
+    const stdY  = reg.stdY || 1;
 
     const normPts = filteredData.map(d => ({
       x: (d.metraje - meanX) / stdX,
@@ -1842,11 +2165,11 @@
         color: '#0F172A',
         line: { color: '#F2B705', width: 2 }
       },
-      text: [`Mínimo Global (Base=$${Math.round(reg.theta0).toLocaleString()}, Marginal=$${reg.theta1.toFixed(1)}/m²)`],
-      textposition: 'top right',
+      text: ['Mínimo Global MCO'],
+      textposition: 'bottom center',
       textfont: {
-        size: 10,
-        color: '#B80C28',
+        size: 11,
+        color: '#0F172A',
         family: 'Inter'
       },
       hovertemplate:
@@ -1855,6 +2178,34 @@
         `Precio Marginal por m² (θ₁): $${reg.theta1.toFixed(2)}/m²<br>` +
         `Error mínimo: ${jMin.toFixed(4)}<extra></extra>`
     };
+
+    const traces = [surfaceTrace, minPointTrace];
+
+    if (simOverride) {
+      const simT1Norm = Math.max(t1Opt - span, Math.min(t1Opt + span, (simOverride.theta1 * stdX) / stdY));
+      const simT0Norm = Math.max(t0Opt - span, Math.min(t0Opt + span, (simOverride.theta0 + simOverride.theta1 * meanX - meanY) / stdY));
+      const jSim = computeCost(simT0Norm, simT1Norm);
+
+      traces.push({
+        type: 'scatter3d',
+        mode: 'markers+text',
+        x: [simT0Norm],
+        y: [simT1Norm],
+        z: [jSim],
+        marker: {
+          size: 7.5,
+          color: '#F2B705',
+          line: { color: '#0F172A', width: 2 }
+        },
+        text: ['Parámetro Simulado'],
+        textposition: 'top center',
+        textfont: { size: 10, color: '#B80C28', family: 'Inter' },
+        hovertemplate:
+          `<b>Parámetro Simulado Actual</b><br>` +
+          `θ₀: $${simOverride.theta0.toLocaleString('en-US', { maximumFractionDigits: 0 })}<br>` +
+          `θ₁: $${simOverride.theta1.toFixed(2)}/m²<extra></extra>`
+      });
+    }
 
     const layout = {
       margin: { l: 0, r: 10, b: 5, t: 10 },
@@ -1886,175 +2237,13 @@
       }
     };
 
-    Plotly.newPlot('chart3DPlot', [surfaceTrace, minPointTrace], layout, {
+    Plotly.newPlot('chart3DPlot', traces, layout, {
       responsive: true,
       displaylogo: false
     });
   }
 
-  function renderCharts(contextData, filteredData, selectedParish) {
-    const parroquias = Object.keys(PARISH_META);
-
-    const statsByParish = parroquias.map(p => {
-      const sub = contextData.filter(d => d.parroquia === p);
-      const area = sub.reduce((a, b) => a + b.metraje, 0);
-      const val = sub.reduce((a, b) => a + b.valor, 0);
-      return {
-        parish: p,
-        pondM2: area > 0 ? Number((val / area).toFixed(2)) : 0,
-        avgArea: sub.length ? Math.round(area / sub.length) : 0,
-        count: sub.length
-      };
-    });
-
-    destroyChart('combo');
-    charts.combo = new Chart(document.getElementById('chartComboParroquias'), {
-      data: {
-        labels: statsByParish.map(s => s.parish),
-        datasets: [
-          {
-            type: 'bar',
-            label: 'Precio Ponderado / m² ($)',
-            data: statsByParish.map(s => s.pondM2),
-            backgroundColor: statsByParish.map(s => s.parish === selectedParish ? '#F2B705' : '#B80C28'),
-            borderRadius: 6,
-            yAxisID: 'y',
-            order: 2
-          },
-          {
-            type: 'line',
-            label: 'Superficie Promedio Lote (m²)',
-            data: statsByParish.map(s => s.avgArea),
-            borderColor: '#0F172A',
-            backgroundColor: '#F2B705',
-            borderWidth: 2.5,
-            pointRadius: 5,
-            pointHoverRadius: 7,
-            tension: 0.25,
-            yAxisID: 'y1',
-            order: 1
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11, weight: '600' } } }
-        },
-        scales: {
-          y: {
-            type: 'linear',
-            position: 'left',
-            beginAtZero: true,
-            title: { display: true, text: 'USD / m²', font: { size: 10, weight: '700' } },
-            grid: { color: '#F1F5F9' }
-          },
-          y1: {
-            type: 'linear',
-            position: 'right',
-            beginAtZero: true,
-            title: { display: true, text: 'Área Prom. (m²)', font: { size: 10, weight: '700' } },
-            grid: { drawOnChartArea: false }
-          },
-          x: { grid: { display: false } }
-        }
-      }
-    });
-
-    destroyChart('pastel');
-    charts.pastel = new Chart(document.getElementById('chartPastelParroquias'), {
-      type: 'doughnut',
-      data: {
-        labels: statsByParish.map(s => `${s.parish} (${s.count})`),
-        datasets: [{
-          data: statsByParish.map(s => s.count),
-          backgroundColor: PALETTE_CUENCA,
-          borderColor: '#FFFFFF',
-          borderWidth: 2.5,
-          hoverOffset: 8
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '56%',
-        plugins: {
-          legend: {
-            position: 'right',
-            labels: { boxWidth: 12, padding: 12, font: { size: 11, weight: '600' } }
-          },
-          tooltip: {
-            callbacks: {
-              label: (ctx) => {
-                const total = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
-                const pct = ((ctx.raw / total) * 100).toFixed(1);
-                return ` ${ctx.label}: ${pct}%`;
-              }
-            }
-          }
-        }
-      }
-    });
-
-    const bins = [
-      { label: '$0 – $30', min: 0, max: 30, count: 0 },
-      { label: '$31 – $75', min: 30.01, max: 75, count: 0 },
-      { label: '$76 – $150', min: 75.01, max: 150, count: 0 },
-      { label: '$151 – $300', min: 150.01, max: 300, count: 0 },
-      { label: '> $300 / m²', min: 300.01, max: Infinity, count: 0 }
-    ];
-
-    filteredData.forEach(d => {
-      const b = bins.find(bin => d.valM2 >= bin.min && d.valM2 <= bin.max);
-      if (b) b.count++;
-    });
-
-    destroyChart('histograma');
-    charts.histograma = new Chart(document.getElementById('chartHistograma'), {
-      type: 'bar',
-      data: {
-        labels: bins.map(b => b.label),
-        datasets: [{
-          label: 'Frecuencia Absoluta (N° Predios)',
-          data: bins.map(b => b.count),
-          backgroundColor: '#F2B705',
-          borderColor: '#B80C28',
-          borderWidth: 1.5,
-          barPercentage: 0.96,
-          categoryPercentage: 0.96,
-          borderRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              label: (ctx) => {
-                const pct = filteredData.length ? ((ctx.raw / filteredData.length) * 100).toFixed(1) : 0;
-                return ` ${ctx.raw} terrenos (${pct}%)`;
-              }
-            }
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: { display: true, text: 'Frecuencia (Predios)', font: { size: 10, weight: '700' } },
-            grid: { color: '#F1F5F9' }
-          },
-          x: {
-            title: { display: true, text: 'Intervalos de Costo Unitario ($/m²)', font: { size: 10, weight: '700' } },
-            grid: { display: false }
-          }
-        }
-      }
-    });
-
+  function renderDispersionLogChart(filteredData) {
     const scatterUrbano = filteredData.filter(d => d.zona === 'Urbano').map(d => ({ x: d.metraje, y: d.valor, id: d.id, parish: d.parroquia }));
     const scatterRural = filteredData.filter(d => d.zona === 'Rural').map(d => ({ x: d.metraje, y: d.valor, id: d.id, parish: d.parroquia }));
 
@@ -2096,63 +2285,282 @@
         scales: {
           x: {
             type: 'logarithmic',
-            title: { display: true, text: 'Superficie m² (Escala Log)', font: { size: 10, weight: '700' } },
+            title: { display: true, text: 'Variable Explicativa X: Superficie m² (Escala Log)', font: { size: 10, weight: '700' } },
             grid: { color: '#F1F5F9' }
           },
           y: {
             type: 'logarithmic',
-            title: { display: true, text: 'Valor Total USD (Escala Log)', font: { size: 10, weight: '700' } },
+            title: { display: true, text: 'Variable Respuesta Y: Valor Total USD (Escala Log)', font: { size: 10, weight: '700' } },
+            grid: { color: '#F1F5F9' }
+          }
+        }
+      }
+    });
+  }
+
+  function renderDispersionAndAssociation(filteredData, reg) {
+    const xArr = filteredData.map(d => d.metraje);
+    const yArr = filteredData.map(d => d.valor);
+    const sx = computeDispersionStats(xArr);
+    const sy = computeDispersionStats(yArr);
+
+    document.getElementById('dispersionTableBody').innerHTML = `
+      <tr>
+        <td><strong>Media Aritmética</strong></td>
+        <td>${sx.mean.toLocaleString('en-US', { maximumFractionDigits: 2 })} m²</td>
+        <td>$${sy.mean.toLocaleString('en-US', { maximumFractionDigits: 2 })}</td>
+      </tr>
+      <tr>
+        <td><strong>Rango (Máx − Mín)</strong></td>
+        <td>${sx.range.toLocaleString('en-US', { maximumFractionDigits: 2 })} m²</td>
+        <td>$${sy.range.toLocaleString('en-US', { maximumFractionDigits: 2 })}</td>
+      </tr>
+      <tr>
+        <td><strong>Varianza Muestral (s²)</strong></td>
+        <td>${sx.variance.toLocaleString('en-US', { maximumFractionDigits: 0 })} m⁴</td>
+        <td>$${sy.variance.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+      </tr>
+      <tr>
+        <td><strong>Desviación Estándar (s)</strong></td>
+        <td>${sx.std.toLocaleString('en-US', { maximumFractionDigits: 2 })} m²</td>
+        <td>$${sy.std.toLocaleString('en-US', { maximumFractionDigits: 2 })}</td>
+      </tr>
+      <tr>
+        <td><strong>Coeficiente de Variación (CV%)</strong></td>
+        <td><strong style="color:#B80C28;">${sx.cv.toFixed(2)}%</strong></td>
+        <td><strong style="color:#B48200;">${sy.cv.toFixed(2)}%</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Covarianza Cov(X, Y)</strong></td>
+        <td colspan="2" style="text-align:center;"><strong>${reg.cov.toLocaleString('en-US', { maximumFractionDigits: 2 })} (m² · USD)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Correlación de Pearson (r)</strong></td>
+        <td colspan="2" style="text-align:center;"><strong style="color:#B80C28;">r = ${reg.r.toFixed(4)}</strong> (R² = ${(reg.r2 * 100).toFixed(2)}%)</td>
+      </tr>
+    `;
+
+    destroyChart('dispCV');
+    charts.dispCV = new Chart(document.getElementById('chartDispersionCV'), {
+      type: 'bar',
+      data: {
+        labels: ['Variable X: Metraje (m²)', 'Variable Y: Valor (USD)'],
+        datasets: [{
+          label: 'Coeficiente de Variación CV (%)',
+          data: [Number(sx.cv.toFixed(2)), Number(sy.cv.toFixed(2))],
+          backgroundColor: ['#B80C28', '#F2B705'],
+          borderColor: ['#88071C', '#0F172A'],
+          borderWidth: 1.5,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` Dispersión relativa (CV): ${ctx.raw}%`
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            title: { display: true, text: 'Coeficiente de Variación CV (%)', font: { size: 10, weight: '700' } },
+            grid: { color: '#F1F5F9' }
+          },
+          y: { grid: { display: false } }
+        }
+      }
+    });
+
+    const absR = Math.abs(reg.r);
+    const fuerza = absR >= 0.7 ? 'fuerte' : absR >= 0.4 ? 'moderada' : 'débil';
+    const sentido = reg.r >= 0 ? 'positiva (directa)' : 'negativa (inversa)';
+
+    document.getElementById('covPearsonInterp').innerHTML = `
+      <strong>Interpretación de Covarianza y Pearson:</strong> La covarianza positiva de <strong>${reg.cov.toLocaleString('en-US', { maximumFractionDigits: 0 })} m²·USD</strong> indica que al aumentar la superficie tiende a incrementarse el valor total. El coeficiente de Pearson <strong>r = ${reg.r.toFixed(3)}</strong> revela una correlación lineal <strong>${sentido} y ${fuerza}</strong>, explicada por la alta heterogeneidad espacial entre zonas urbanas y rurales (CV Metraje = ${sx.cv.toFixed(1)}%, CV Valor = ${sy.cv.toFixed(1)}%).
+    `;
+  }
+
+  function setupInteractiveCostSimulator(filteredData, reg) {
+    const s0 = document.getElementById('sliderTheta0');
+    const s1 = document.getElementById('sliderTheta1');
+    if (filteredData.length < 2) return;
+
+    const minT0 = Math.round(reg.theta0 - Math.max(250000, Math.abs(reg.theta0) * 1.5));
+    const maxT0 = Math.round(reg.theta0 + Math.max(250000, Math.abs(reg.theta0) * 1.5));
+    s0.min = minT0;
+    s0.max = maxT0;
+    s0.value = Math.round(reg.theta0);
+
+    const minT1 = Math.max(-50, Number((reg.theta1 - Math.max(80, Math.abs(reg.theta1) * 2)).toFixed(1)));
+    const maxT1 = Number((reg.theta1 + Math.max(80, Math.abs(reg.theta1) * 2)).toFixed(1));
+    s1.min = minT1;
+    s1.max = maxT1;
+    s1.value = Number(reg.theta1.toFixed(2));
+
+    s0.oninput = () => updateSimulatorView(false);
+    s1.oninput = () => updateSimulatorView(false);
+    updateSimulatorView(true);
+  }
+
+  function resetSimulatorToOptimal() {
+    const s0 = document.getElementById('sliderTheta0');
+    const s1 = document.getElementById('sliderTheta1');
+    s0.value = Math.round(currentReg.theta0);
+    s1.value = Number(currentReg.theta1.toFixed(2));
+    updateSimulatorView(true);
+  }
+
+  function updateSimulatorView(isOptimalInit = false) {
+    const data = currentFilteredData;
+    const reg = currentReg;
+    if (data.length < 2) return;
+
+    const t0 = parseFloat(document.getElementById('sliderTheta0').value);
+    const t1 = parseFloat(document.getElementById('sliderTheta1').value);
+
+    document.getElementById('simTheta0Label').textContent = `$${t0.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+    document.getElementById('simTheta1Label').textContent = `$${t1.toFixed(2)}/m²`;
+
+    const n = data.length;
+    const simMse = data.reduce((acc, d) => acc + Math.pow((t0 + t1 * d.metraje) - d.valor, 2), 0) / n;
+    const optMse = reg.optMse;
+    const simRmse = Math.sqrt(simMse);
+    const excessPct = optMse > 0 ? ((simMse - optMse) / optMse) * 100 : 0;
+
+    document.getElementById('simMetricsBar').innerHTML = `
+      <div class="sim-kpi">
+        <small>EMC Actual (MSE)</small>
+        <strong style="color:#B80C28;">${simMse.toExponential(3)}</strong>
+      </div>
+      <div class="sim-kpi">
+        <small>EMC Mínimo Óptimo</small>
+        <strong style="color:#166534;">${optMse.toExponential(3)}</strong>
+      </div>
+      <div class="sim-kpi">
+        <small>Error Típico (RMSE)</small>
+        <strong>$${Math.round(simRmse).toLocaleString('en-US')}</strong>
+      </div>
+      <div class="sim-kpi">
+        <small>Variación vs. Óptimo</small>
+        <strong style="color:${excessPct <= 0.5 ? '#166534' : '#B48200'};">${excessPct <= 0.5 ? 'Óptimo Mínimo (0%)' : '+' + excessPct.toFixed(1) + '% error'}</strong>
+      </div>
+    `;
+
+    const pts = data.map(d => ({ x: d.metraje, y: d.valor }));
+    const optLine = [
+      { x: reg.minX, y: Math.max(0, reg.theta0 + reg.theta1 * reg.minX) },
+      { x: reg.maxX, y: Math.max(0, reg.theta0 + reg.theta1 * reg.maxX) }
+    ];
+    const simLine = [
+      { x: reg.minX, y: Math.max(0, t0 + t1 * reg.minX) },
+      { x: reg.maxX, y: Math.max(0, t0 + t1 * reg.maxX) }
+    ];
+
+    destroyChart('simCosto');
+    charts.simCosto = new Chart(document.getElementById('chartSimuladorCosto'), {
+      data: {
+        datasets: [
+          {
+            type: 'scatter',
+            label: 'Datos Reales',
+            data: pts,
+            backgroundColor: 'rgba(15, 23, 42, 0.35)',
+            pointRadius: 3.5
+          },
+          {
+            type: 'line',
+            label: `Recta Óptima MCO (θ₀=$${Math.round(reg.theta0).toLocaleString()}, θ₁=$${reg.theta1.toFixed(2)})`,
+            data: optLine,
+            borderColor: '#16A34A',
+            borderDash: [6, 4],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false
+          },
+          {
+            type: 'line',
+            label: `Recta Simulada (θ₀=$${Math.round(t0).toLocaleString()}, θ₁=$${t1.toFixed(2)})`,
+            data: simLine,
+            borderColor: '#B80C28',
+            borderWidth: 3,
+            pointRadius: 4,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 11, font: { size: 10, weight: '600' } } }
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            title: { display: true, text: 'Superficie X (m²)', font: { size: 10, weight: '700' } },
+            grid: { color: '#F1F5F9' }
+          },
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Valor Y (USD)', font: { size: 10, weight: '700' } },
             grid: { color: '#F1F5F9' }
           }
         }
       }
     });
 
-    const total = filteredData.length || 1;
-    const alcSi = filteredData.filter(d => d.alcantarillado === 'Si').length;
-    const alcNo = filteredData.length - alcSi;
-    const srvSi = filteredData.filter(d => d.servicios === 'Si').length;
-    const srvNo = filteredData.length - srvSi;
-    const topPlano = filteredData.filter(d => d.topografia === 'Plano').length;
-    const topIrr = filteredData.length - topPlano;
-    const ideales = filteredData.filter(d => d.alcantarillado === 'Si' && d.servicios === 'Si' && d.topografia === 'Plano').length;
+    if (!isOptimalInit) {
+      renderCostFunctionSurface3D(data, reg, { theta0: t0, theta1: t1 });
+    }
 
-    document.getElementById('infraSummaryList').innerHTML = `
-      <div class="infra-row">
-        <span>Con Alcantarillado</span>
-        <strong>${alcSi} de ${filteredData.length} (${((alcSi / total) * 100).toFixed(1)}%)</strong>
-      </div>
-      <div class="infra-row">
-        <span>Servicios Básicos Completos</span>
-        <strong>${srvSi} de ${filteredData.length} (${((srvSi / total) * 100).toFixed(1)}%)</strong>
-      </div>
-      <div class="infra-row">
-        <span>Topografía Plana</span>
-        <strong>${topPlano} de ${filteredData.length} (${((topPlano / total) * 100).toFixed(1)}%)</strong>
-      </div>
-      <div class="infra-row" style="background:var(--cuenca-gold-soft); border-color:#FDE68A;">
-        <span>Cumplen las 3 condiciones óptimas</span>
-        <strong style="color:#B48200;">${ideales} terrenos (${((ideales / total) * 100).toFixed(1)}%)</strong>
-      </div>
+    document.getElementById('emcInterpBox').innerHTML = `
+      <strong>Interpretación del Error Medio Cuadrático (EMC):</strong> El EMC cuantifica el promedio de las desviaciones cuadráticas entre los precios reales y los estimados: <b>EMC = (1/n) · Σ(yᵢ − ŷᵢ)²</b>. El mínimo global se obtiene exactamente en <strong>θ₀ = $${reg.theta0.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong> y <strong>θ₁ = $${reg.theta1.toFixed(2)}/m²</strong> (RMSE = $${Math.round(Math.sqrt(optMse)).toLocaleString('en-US')}).
     `;
+  }
 
-    destroyChart('caract');
-    charts.caract = new Chart(document.getElementById('chartCaracteristicas'), {
-      type: 'bar',
+  function renderResidualsAndConclusions(filteredData, reg) {
+    const n = filteredData.length;
+    const residuals = filteredData.map(d => {
+      const yHat = reg.theta0 + reg.theta1 * d.metraje;
+      const err = d.valor - yHat;
+      return { x: d.metraje, y: err, id: d.id, parish: d.parroquia, zona: d.zona };
+    });
+
+    const absErrors = residuals.map(r => Math.abs(r.y));
+    const mae = n ? absErrors.reduce((a, b) => a + b, 0) / n : 0;
+    const rmse = Math.sqrt(reg.optMse);
+    const overEst = residuals.filter(r => r.y < 0).length;
+    const underEst = residuals.filter(r => r.y >= 0).length;
+
+    destroyChart('residuos');
+    charts.residuos = new Chart(document.getElementById('chartResiduos'), {
       data: {
-        labels: ['Alcantarillado', 'Serv. Básicos', 'Topografía Plana'],
         datasets: [
           {
-            label: 'Sí / Plano',
-            data: [alcSi, srvSi, topPlano],
-            backgroundColor: '#B80C28',
-            borderRadius: 5
+            type: 'scatter',
+            label: 'Residuos eᵢ = yᵢ − ŷᵢ (USD)',
+            data: residuals,
+            backgroundColor: residuals.map(r => r.y >= 0 ? 'rgba(184, 12, 40, 0.78)' : 'rgba(242, 183, 5, 0.85)'),
+            borderColor: '#0F172A',
+            borderWidth: 0.6,
+            pointRadius: 4.5
           },
           {
-            label: 'No / Irregular',
-            data: [alcNo, srvNo, topIrr],
-            backgroundColor: '#F2B705',
-            borderRadius: 5
+            type: 'line',
+            label: 'Línea de Error Cero (eᵢ = 0)',
+            data: n >= 2 ? [{ x: reg.minX, y: 0 }, { x: reg.maxX, y: 0 }] : [],
+            borderColor: '#0F172A',
+            borderDash: [6, 4],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false
           }
         ]
       },
@@ -2160,14 +2568,56 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11, weight: '600' } } }
+          legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11, weight: '600' } } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const p = ctx.raw;
+                if (!p.id) return ' Error nulo (y = ŷ)';
+                return ` Predio #${p.id} (${p.parish}): Residuo = $${Math.round(p.y).toLocaleString('en-US')} (${p.x.toLocaleString()} m²)`;
+              }
+            }
+          }
         },
         scales: {
-          x: { stacked: true, grid: { display: false } },
-          y: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' } }
+          x: {
+            type: 'linear',
+            title: { display: true, text: 'Variable Explicativa X: Superficie (m²)', font: { size: 10, weight: '700' } },
+            grid: { color: '#F1F5F9' }
+          },
+          y: {
+            title: { display: true, text: 'Residuo eᵢ = Real − Estimado (USD)', font: { size: 10, weight: '700' } },
+            grid: { color: '#F1F5F9' }
+          }
         }
       }
     });
+
+    document.getElementById('residuosInterpBox').innerHTML = `
+      <strong>Análisis de Residuos y Capacidad Predictiva:</strong> Se obtiene un error absoluto medio <strong>MAE = $${Math.round(mae).toLocaleString('en-US')}</strong> y <strong>RMSE = $${Math.round(rmse).toLocaleString('en-US')}</strong> (${overEst} predios sobreestimados debajo de 0 y ${underEst} subestimados encima de 0). La dispersión creciente de los residuos evidencia heterocedasticidad, confirmando que la superficie por sí sola ofrece una <strong>capacidad predictiva limitada (R² = ${(reg.r2 * 100).toFixed(2)}%)</strong> sin controlar por ubicación parroquial.
+    `;
+
+    const sx = computeDispersionStats(filteredData.map(d => d.metraje));
+    const sy = computeDispersionStats(filteredData.map(d => d.valor));
+
+    document.getElementById('conclusionsGrid').innerHTML = `
+      <div class="conc-item">
+        <h4>1. Alta Heterogeneidad del Mercado</h4>
+        <p>Tanto el metraje (<strong>CV = ${sx.cv.toFixed(1)}%</strong>, s = ${Math.round(sx.std).toLocaleString()} m²) como el valor económico (<strong>CV = ${sy.cv.toFixed(1)}%</strong>, s = $${Math.round(sy.std).toLocaleString()}) presentan elevada dispersión por la coexistencia de lotes urbanos pequeños de alto costo y terrenos rurales extensos.</p>
+      </div>
+      <div class="conc-item gold">
+        <h4>2. Asociación Lineal Positiva Débil</h4>
+        <p>La covarianza positiva y el coeficiente de Pearson <strong>r = ${reg.r.toFixed(3)}</strong> demuestran que mayor superficie tiende a elevar el precio total, pero el tamaño por sí solo explica únicamente el <strong>${(reg.r2 * 100).toFixed(2)}% (R²)</strong> de la variabilidad del valor.</p>
+      </div>
+      <div class="conc-item gold">
+        <h4>3. Efecto Territorial y de Servicios</h4>
+        <p>El restante <strong>${(100 - reg.r2 * 100).toFixed(2)}%</strong> de variación responde a factores espaciales y cualitativos: la parroquia (El Batán vs. Tarqui), la clasificación de suelo (urbano vs. rural) y la disponibilidad de alcantarillado y servicios básicos.</p>
+      </div>
+      <div class="conc-item">
+        <h4>4. Optimización MCO y Decisión Práctica</h4>
+        <p>La función de costo convexa <b>J(θ₀, θ₁)</b> garantiza un único mínimo global en <strong>θ₀ = $${Math.round(reg.theta0).toLocaleString()}</strong> y <strong>θ₁ = $${reg.theta1.toFixed(2)}/m²</strong>. Para maximizar rentabilidad, conviene priorizar predios por debajo de la mediana parroquial con servicios completos.</p>
+      </div>
+    `;
   }
 
   function renderTable(filtered) {
